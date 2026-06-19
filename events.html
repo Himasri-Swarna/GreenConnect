@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | Grow Green</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-green-50 font-sans">
+
+  <nav class="bg-green-700 text-white p-4 flex justify-between">
+    <h1 class="font-bold text-xl">🌱 Grow Green</h1>
+    <div class="space-x-4">
+      <a href="index.html" class="hover:underline">Home</a>
+      <a href="register.html" class="hover:underline">Register</a>
+      <a href="events.html" class="hover:underline font-bold">Events</a>
+      <a href="complaint.html" class="hover:underline">Complaint</a>
+    </div>
+  </nav>
+
+  <section class="p-10">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl font-bold text-green-800 mb-6 text-center">Upcoming Plantation Events</h2>
+      <ul id="eventList" class="space-y-4 bg-white p-6 rounded-lg shadow-md">
+        <li class="text-gray-700">No events yet — create one below 👇</li>
+      </ul>
+
+      <h3 class="text-2xl font-bold text-green-800 mt-10 mb-4">Create an Event</h3>
+      <form id="eventForm" class="bg-green-100 p-6 rounded-lg shadow space-y-3">
+        <input id="eventTitle" placeholder="Event Title" required class="w-full p-2 border rounded">
+        <input id="eventLocation" placeholder="Location" required class="w-full p-2 border rounded">
+        <input id="eventDate" type="date" required class="w-full p-2 border rounded">
+        <textarea id="eventDetails" rows="3" placeholder="Event Details..." class="w-full p-2 border rounded"></textarea>
+        <button class="bg-green-700 text-white px-6 py-2 rounded-full hover:bg-green-800 transition">Create</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-green-700 text-white text-center p-4 mt-10">
+    &copy; 2025 Grow Green Community
+  </footer>
+
+  <script>
+    const form = document.getElementById("eventForm");
+    const list = document.getElementById("eventList");
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const t = document.getElementById("eventTitle").value;
+      const l = document.getElementById("eventLocation").value;
+      const d = document.getElementById("eventDate").value;
+      const det = document.getElementById("eventDetails").value;
+      const li = document.createElement("li");
+      li.className = "border-b pb-2";
+      li.innerHTML = `<strong>${t}</strong> — ${l} on <em>${d}</em><br><span class='text-sm text-gray-600'>${det}</span>`;
+      list.appendChild(li);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
